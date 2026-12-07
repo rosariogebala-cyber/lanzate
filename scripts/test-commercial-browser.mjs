@@ -32,10 +32,15 @@ for (const [engine, type] of Object.entries({chromium, firefox, webkit})) {
        for(const a of await ctas.all()){
         const href=await a.getAttribute('href'), label=(await a.innerText()).trim();
         assert.ok(href && (href.startsWith('mailto:') || href.startsWith('https://')));
-        assert.equal(label,href.startsWith('mailto:')?'Solicitar contratación':'Pagar con Mercado Pago');
+        assert.match(href, /^https:\/\/wa\.me\/5491166035111\?/);
+        assert.equal(label,'Contratar por WhatsApp');
        }
        for(const a of await page.locator('[data-wa-link]').all()) assert.match(await a.getAttribute('href'),/^https:\/\/wa\.me\/5491166035111\?/);
        for(const a of await page.locator('[data-mail-link]').all()) assert.ok((await a.getAttribute('href')).startsWith('mailto:rosariogebala@gmail.com'));
+       const services=page.locator('#servicios-adicionales');
+       assert.equal(await services.locator('.feature').count(),4);
+       assert.match(await services.locator('a.btn').getAttribute('href'),/^https:\/\/wa\.me\/5491166035111\?/);
+       assert.equal(await page.locator('[data-promo]').isVisible(),false);
        if(width===320){
         const toggle=page.locator('[data-nav-toggle]');
         await toggle.focus();
