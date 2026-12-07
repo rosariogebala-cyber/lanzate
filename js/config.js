@@ -19,7 +19,7 @@ window.SITE = {
     dataFiscal: ""
   },
   promo: {
-    activa: true,
+    activa: false,
     texto: "Precio de lanzamiento para los primeros clientes",
     hasta: "30 de noviembre"
   },
