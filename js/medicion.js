@@ -35,7 +35,7 @@
     document.head.appendChild(script);
   }
   function track(name, params) {
-    if (started && choice === "yes" && window.gtag) window.gtag("event", name, params || {});
+    if (started && choice === "yes" && window.gtag) window.gtag("event", name, Object.assign({ transport_type: "beacon" }, params || {}));
   }
   var rubro = (location.pathname.match(/\/rubros\/([a-z0-9-]+)/) || [])[1] || "home";
   document.addEventListener("click", function (ev) {
@@ -53,6 +53,7 @@
   });
   var style = document.createElement("style");
   style.textContent = ".lz-analytics{position:fixed;z-index:10000;left:16px;bottom:16px;max-width:420px;width:calc(100% - 32px);box-sizing:border-box;background:#fff;color:#20164e;border:1px solid #d7d1e3;border-radius:12px;padding:16px;box-shadow:0 8px 32px #20164e35;font:14px/1.5 Arial,sans-serif}.lz-analytics[hidden]{display:none!important}.lz-analytics strong{font-size:16px}.lz-analytics p{margin:6px 0 12px}.lz-analytics a{color:#35248e;text-decoration:underline}.lz-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}.lz-analytics button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #49338c;border-radius:7px;padding:9px 12px;color:#251b53;background:white}.lz-analytics button:first-child{background:#35248e;color:white}.lz-analytics-settings{font:inherit;cursor:pointer;text-decoration:underline;background:none;border:0;color:inherit;padding:4px 0}.lz-analytics button:focus-visible,.lz-analytics-settings:focus-visible{outline:3px solid #cd6e25;outline-offset:3px}";
+  style.textContent += "@media(max-width:600px){.lz-analytics{max-height:45vh;overflow:auto}.lz-consent-open .wa-float{bottom:calc(var(--lz-consent-height, 180px) + 24px)}}";
   document.head.appendChild(style);
   var panel = document.createElement("aside");
   panel.className = "lz-analytics";
@@ -66,12 +67,20 @@
   (document.querySelector("footer") || document.body).appendChild(settings);
   document.body.appendChild(panel);
   panel.hidden = !!choice;
+  function syncPanel() {
+    document.body.classList.toggle("lz-consent-open", !panel.hidden);
+    if (!panel.hidden) document.body.style.setProperty("--lz-consent-height", panel.offsetHeight + "px");
+  }
+  syncPanel();
+  if (window.ResizeObserver) new ResizeObserver(syncPanel).observe(panel);
+  window.addEventListener("resize", syncPanel);
   function save(next) {
     choice = next;
     try { localStorage.setItem(key, choice); } catch (e) {}
     panel.hidden = true;
     settings.setAttribute("aria-expanded", "false");
-    settings.focus({preventScroll:true});
+    syncPanel();
+    if (settings.getBoundingClientRect().top >= 0 && settings.getBoundingClientRect().bottom <= window.innerHeight) settings.focus({preventScroll:true});
     if (choice === "yes") {
       if (started) window["ga-disable-" + ga4] = false;
       else start();
@@ -91,6 +100,7 @@
   });
   settings.addEventListener("click", function () {
     panel.hidden = !panel.hidden;
+    syncPanel();
     settings.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden) panel.querySelector("button").focus();
   });
