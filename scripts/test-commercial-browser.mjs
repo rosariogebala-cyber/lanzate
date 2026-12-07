@@ -39,6 +39,10 @@ for (const [engine, type] of Object.entries({chromium, firefox, webkit})) {
        for(const a of await page.locator('[data-mail-link]').all()) assert.ok((await a.getAttribute('href')).startsWith('mailto:rosariogebala@gmail.com'));
        const services=page.locator('#servicios-adicionales');
        assert.equal(await services.locator('.feature').count(),4);
+       assert.equal(await services.locator('a.btn').evaluate(a=>getComputedStyle(a).color),'rgb(255, 255, 255)');
+       assert.match(await services.locator('a.btn').innerText(),/Consultar servicios/);
+       assert.match(await page.locator('.hm-ctas [data-wa-boceto]').getAttribute('href'),/^https:\/\/wa\.me\//);
+       assert.equal(await page.locator('.hm-ctas a[href="#planes"]').count(),1);
        assert.match(await services.locator('a.btn').getAttribute('href'),/^https:\/\/wa\.me\/5491166035111\?/);
        assert.equal(await page.locator('[data-promo]').isVisible(),false);
        if(width===320){
