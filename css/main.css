@@ -260,7 +260,9 @@ p, li, blockquote, figcaption { text-wrap: pretty; }
 .section-head-row > div { max-width: 620px; }
 .kicker { margin-bottom: 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet); }
 .section-dark .kicker { color: var(--lime); }
-.section-head a { color: var(--violet); font-weight: 600; }
+.section-head a:not(.btn) { color: var(--violet); font-weight: 600; }
+.section-dark .section-head a:not(.btn) { color: var(--lime); }
+#servicios-adicionales .section-head .btn { margin-top: 18px; }
 
 /* Pasos */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
