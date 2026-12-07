@@ -22,7 +22,7 @@
       var img = ex.captura || ex.portada;
       return '<a class="example' + (i === 0 ? " is-wide" : "") + '" href="' + esc(ex.url) + '" target="_blank" rel="noopener">' +
         '<span class="example-shot">' + (img ? '<img src="' + esc(img) + '" alt="Landing de ' + esc(ex.nombre) + '" width="800" height="500" loading="lazy" decoding="async">' : "") + "</span>" +
-        '<span class="example-info"><span class="tag">' + esc(ex.rubro || "Landing") + (ex.demo ? " · Demo" : "") + "</span><strong>" + esc(ex.nombre) + "</strong>" +
+        '<span class="example-info"><span class="tag">' + esc(ex.rubro || "Landing") + " · Demo" + "</span><strong>" + esc(ex.nombre) + "</strong>" +
         '<span class="example-link">Ver en vivo <i class="bi bi-eye"></i></span></span></a>';
     }).join("");
   }
