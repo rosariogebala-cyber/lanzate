@@ -7,7 +7,7 @@ window.SITE = {
      ga4: el "ID de medición" de Google Analytics (G-XXXXXXX).
      metaPixel: el número del Píxel de Meta (Administrador de eventos de Meta). */
   medicion: {
-    ga4: "",
+    ga4: "G-H6GGJ7DP2W",
     metaPixel: ""
   },
   /* Datos fiscales: se muestran en el pie y en las páginas legales cuando están completos.
