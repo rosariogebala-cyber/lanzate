@@ -1,72 +1,98 @@
-/* Medición: Google Analytics 4 y Píxel de Meta.
-   Solo se carga si hay IDs en window.SITE.medicion (js/config.js).
-   Eventos que se registran:
-   - Clic en "Pedí tu boceto gratis"  → GA4: generate_lead · Meta: Lead
-   - Clic en cualquier WhatsApp        → GA4: contact       · Meta: Contact
-   - Clic en "Pagar con Mercado Pago"  → GA4: begin_checkout · Meta: InitiateCheckout
-   - Llegada a gracias.html?plan=...   → GA4: purchase      · Meta: Purchase */
+/* GA4 exclusivo de Lanzate Negocios, con consentimiento previo. */
 (function () {
   "use strict";
-
-  var site = window.SITE || {};
-  var cfg = site.medicion || {};
+  var cfg = (window.SITE || {}).medicion || {};
   var ga4 = (cfg.ga4 || "").trim();
-  var pixel = (cfg.metaPixel || "").trim();
-
-  document.querySelectorAll("[data-medicion-on]").forEach(function (el) { el.hidden = !(ga4 || pixel); });
-  document.querySelectorAll("[data-medicion-off]").forEach(function (el) { el.hidden = !!(ga4 || pixel); });
-  document.querySelectorAll("[data-medicion-lista]").forEach(function (el) {
-    el.textContent = ga4 && pixel ? "Google Analytics y el Píxel de Meta" : ga4 ? "Google Analytics" : "el Píxel de Meta";
-  });
-  if (!ga4 && !pixel) return;
-
-  if (ga4) {
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4);
-    document.head.appendChild(s);
+  var enabled = location.protocol === "https:" && location.hostname === "www.lanzate.com.ar" && /^\/negocios(?:\/|$)/.test(location.pathname) && /^G-[A-Z0-9]+$/.test(ga4);
+  document.querySelectorAll("[data-medicion-on]").forEach(function (el) { el.hidden = !enabled; });
+  document.querySelectorAll("[data-medicion-off]").forEach(function (el) { el.hidden = enabled; });
+  document.querySelectorAll("[data-medicion-lista]").forEach(function (el) { el.textContent = "Google Analytics"; });
+  if (!enabled) return;
+  var key = "lanzate-negocios-analytics-v1", choice = "", started = false;
+  try { choice = localStorage.getItem(key) || ""; } catch (e) {}
+  function start() {
+    if (started) return;
+    started = true;
+    window["ga-disable-" + ga4] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     window.gtag("js", new Date());
-    window.gtag("config", ga4);
+    var url = new URL(location.href), clean = new URL(url.origin + url.pathname), referrer = "";
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function (k) {
+      var v = url.searchParams.get(k);
+      if (v && /^[a-zA-Z0-9_.-]{1,100}$/.test(v)) clean.searchParams.set(k,v);
+    });
+    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (e) {}
+    window.gtag("config", ga4, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_domain: location.hostname, cookie_path: "/negocios/", cookie_prefix: "lanzate_negocios",
+      page_location: clean.href, page_referrer: referrer
+    });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4);
+    document.head.appendChild(script);
   }
-
-  if (pixel) {
-    /* Código base del Píxel de Meta */
-    !function (f, b, e, v, n, t, s) {
-      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
-      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", pixel);
-    window.fbq("track", "PageView");
+  function track(name, params) {
+    if (started && choice === "yes" && window.gtag) window.gtag("event", name, params || {});
   }
-
-  function track(gaName, metaName, params) {
-    params = params || {};
-    if (ga4 && window.gtag) window.gtag("event", gaName, params);
-    if (pixel && window.fbq) window.fbq("track", metaName, params);
-  }
-
-  var rubro = (location.pathname.match(/\/rubros\/([^/]+)/) || [])[1] || "home";
-
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("a");
+  var rubro = (location.pathname.match(/\/rubros\/([a-z0-9-]+)/) || [])[1] || "home";
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a");
     if (!a) return;
-    if (a.hasAttribute("data-wa-boceto")) {
-      track("generate_lead", "Lead", { content_name: "boceto_gratis", rubro: rubro });
-    } else if (a.href.indexOf("wa.me") !== -1) {
-      track("contact", "Contact", { content_name: "whatsapp", rubro: rubro });
-    } else if (a.closest(".plan")) {
-      var plan = a.closest(".plan").querySelector("h3");
-      track("begin_checkout", "InitiateCheckout", { content_name: plan ? plan.textContent : "", currency: "ARS", rubro: rubro });
+    var host;
+    try { host = new URL(a.href).hostname; } catch (e) { return; }
+    if (host === "wa.me" || host === "api.whatsapp.com") {
+      track("whatsapp_click", { rubro: rubro });
+      if (a.hasAttribute("data-wa-boceto")) track("boceto_click", { rubro: rubro });
+      var plan = a.closest(".plan"), heading = plan && plan.querySelector("h3");
+      if (heading && /^(Express|Negocio|Pro)$/.test(heading.textContent.trim())) track("plan_interest", { plan_name: heading.textContent.trim(), rubro: rubro });
     }
+    if (a.classList.contains("example")) track("demo_click", { rubro: rubro });
   });
-
-  /* Compra: gracias.html?plan=express|negocio|pro */
-  if (/gracias\.html$/.test(location.pathname)) {
-    var id = new URLSearchParams(location.search).get("plan");
-    var p = (site.planes || []).filter(function (x) { return x.id === id; })[0];
-    if (p) track("purchase", "Purchase", { value: p.inicial, currency: "ARS", content_name: p.nombre });
+  var style = document.createElement("style");
+  style.textContent = ".lz-analytics{position:fixed;z-index:10000;left:16px;bottom:16px;max-width:420px;width:calc(100% - 32px);box-sizing:border-box;background:#fff;color:#20164e;border:1px solid #d7d1e3;border-radius:12px;padding:16px;box-shadow:0 8px 32px #20164e35;font:14px/1.5 Arial,sans-serif}.lz-analytics[hidden]{display:none!important}.lz-analytics strong{font-size:16px}.lz-analytics p{margin:6px 0 12px}.lz-analytics a{color:#35248e;text-decoration:underline}.lz-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}.lz-analytics button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #49338c;border-radius:7px;padding:9px 12px;color:#251b53;background:white}.lz-analytics button:first-child{background:#35248e;color:white}.lz-analytics-settings{font:inherit;cursor:pointer;text-decoration:underline;background:none;border:0;color:inherit;padding:4px 0}.lz-analytics button:focus-visible,.lz-analytics-settings:focus-visible{outline:3px solid #cd6e25;outline-offset:3px}";
+  document.head.appendChild(style);
+  var panel = document.createElement("aside");
+  panel.className = "lz-analytics";
+  panel.setAttribute("aria-label", "Preferencias de medición");
+  panel.innerHTML = '<strong>Medición de visitas</strong><p>Con tu permiso, usamos Google Analytics para mejorar este sitio. Podés rechazarlo o cambiar tu elección cuando quieras. <a href="/negocios/privacidad.html">Privacidad</a>.</p><div class="lz-analytics-actions"><button type="button" data-choice="yes">Aceptar medición</button><button type="button" data-choice="no">Rechazar</button></div>';
+  var settings = document.createElement("button");
+  settings.className = "lz-analytics-settings";
+  settings.type = "button";
+  settings.textContent = "Preferencias de medición";
+  settings.setAttribute("aria-expanded", String(!choice));
+  (document.querySelector("footer") || document.body).appendChild(settings);
+  document.body.appendChild(panel);
+  panel.hidden = !!choice;
+  function save(next) {
+    choice = next;
+    try { localStorage.setItem(key, choice); } catch (e) {}
+    panel.hidden = true;
+    settings.setAttribute("aria-expanded", "false");
+    settings.focus({preventScroll:true});
+    if (choice === "yes") {
+      if (started) window["ga-disable-" + ga4] = false;
+      else start();
+    } else if (started) {
+      window["ga-disable-" + ga4] = true;
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (!/^lanzate_negocios_/.test(name)) return;
+        document.cookie = name + "=; Max-Age=0; path=/negocios/; domain=" + location.hostname + "; Secure; SameSite=Lax";
+        document.cookie = name + "=; Max-Age=0; path=/negocios/; Secure; SameSite=Lax";
+      });
+    }
   }
+  panel.addEventListener("click", function (ev) {
+    var button = ev.target.closest("button[data-choice]");
+    if (button) save(button.dataset.choice);
+  });
+  settings.addEventListener("click", function () {
+    panel.hidden = !panel.hidden;
+    settings.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) panel.querySelector("button").focus();
+  });
+  if (choice === "yes") start();
 })();
