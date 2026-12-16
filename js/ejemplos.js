@@ -6,7 +6,7 @@ window.EJEMPLOS = [
     "rubro": "Barbería",
     "landing": "Demo a medida",
     "url": "proyectos/barberia-la-esquilada/",
-    "captura": "img/ejemplos/barberia-degrade.webp",
+    "captura": "img/ejemplos/barberia-maquina.webp",
     "demo": true
   },
   {
