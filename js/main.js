@@ -11,7 +11,7 @@
     return "https://wa.me/" + site.whatsapp + "?text=" + encodeURIComponent(text);
   }
   function buyUrl(plan) {
-    return waUrl("Hola, quiero contratar el plan " + plan.nombre + " de Lanzate (" + price(plan.inicial) + " de implementación + " + price(plan.mensual) + "/mes). ¿Me enviás los pasos para contratar y coordinar el pago?");
+    return waUrl("Hola, me interesa el plan " + plan.nombre + " de Lanzate (" + price(plan.inicial) + "). ¿Cómo seguimos?");
   }
 
   /* Proyectos: las landings marcadas como ejemplo en el panel de Lanzate_modulos (js/ejemplos.js) */
@@ -116,10 +116,9 @@
         '<p class="plan-for">' + esc(p.para) + "</p>" +
         '<div class="plan-price">' +
         (p.antes ? '<s class="plan-before">' + price(p.antes) + "</s>" : "") +
-        '<strong>' + price(p.inicial) + '</strong><span>pago único</span></div>' +
-        '<p class="plan-monthly">+ <b>' + price(p.mensual) + "</b>/mes · hosting, SSL y soporte</p>" +
+        '<strong>' + price(p.inicial) + '</strong><span>precio único</span></div>' +
         '<a class="btn ' + (p.destacado ? "btn-primary" : "btn-dark") + ' btn-block" href="' + esc(buyUrl(p)) + '"' + ' target="_blank" rel="noopener"' + '>' +
-        '<i class="bi bi-whatsapp" aria-hidden="true"></i> Contratar por WhatsApp' + "</a>" +
+        '<i class="bi bi-whatsapp" aria-hidden="true"></i> Consultar por este plan' + "</a>" +
         '<p class="plan-delivery"><i class="bi bi-rocket-takeoff"></i> ' + esc(p.entrega) + "</p>" +
         '<ul class="plan-list">' + p.incluye.map(function (f) { return '<li><i class="bi bi-check2"></i>' + esc(f) + "</li>"; }).join("") + "</ul>" +
         "</article>";
@@ -142,7 +141,7 @@
         return '<tr><th scope="row">' + esc(row[0]) + "</th>" + row.slice(1).map(cell).join("") + "</tr>";
       }).join("") +
       '<tr class="compare-price"><th scope="row">Precio</th>' + plans.map(function (p) {
-        return "<td><strong>" + price(p.inicial) + "</strong><small>+ " + price(p.mensual) + "/mes</small></td>";
+        return "<td><strong>" + price(p.inicial) + "</strong><small>precio único</small></td>";
       }).join("") + "</tr></tbody>";
   }
 
@@ -170,7 +169,7 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* Datos estructurados para buscadores: servicio, planes y preguntas frecuentes */
+  /* Datos estructurados para buscadores: servicio y preguntas frecuentes. Sin precios: se pasan por WhatsApp. */
   var pageUrl = document.querySelector('link[rel="canonical"]');
   pageUrl = pageUrl ? pageUrl.href : location.href;
   var schema = [{
@@ -183,22 +182,7 @@
     "description": document.querySelector('meta[name="description"]').content,
     "email": site.email,
     "telephone": "+" + site.whatsapp,
-    "areaServed": { "@type": "Country", "name": "Argentina" },
-    "priceRange": "$" + money.format(Math.min.apply(null, plans.map(function (p) { return p.inicial; }))) + " - $" + money.format(Math.max.apply(null, plans.map(function (p) { return p.inicial; }))),
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Planes de landing pages",
-      "itemListElement": plans.map(function (p) {
-        return {
-          "@type": "Offer",
-          "name": "Plan " + p.nombre,
-          "description": p.para,
-          "price": p.inicial,
-          "priceCurrency": "ARS",
-          "itemOffered": { "@type": "Service", "name": "Landing page plan " + p.nombre }
-        };
-      })
-    }
+    "areaServed": { "@type": "Country", "name": "Argentina" }
   }, {
     "@context": "https://schema.org",
     "@type": "FAQPage",
