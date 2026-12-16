@@ -6,7 +6,7 @@ window.EJEMPLOS = [
     "rubro": "Barbería",
     "landing": "Demo a medida",
     "url": "proyectos/barberia-la-esquilada/",
-    "captura": "img/ejemplos/barberia-maquina.webp",
+    "captura": "img/ejemplos/barberia-3d.webp",
     "demo": true
   },
   {
@@ -14,7 +14,7 @@ window.EJEMPLOS = [
     "rubro": "Ferretería",
     "landing": "Demo a medida",
     "url": "proyectos/ferreteria-bulon/",
-    "captura": "img/ejemplos/bulon.webp",
+    "captura": "img/ejemplos/bulon-clasica.webp",
     "demo": true
   },
   {

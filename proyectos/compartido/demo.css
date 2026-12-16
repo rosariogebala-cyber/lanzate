@@ -1,9 +1,9 @@
+@font-face{font-family:Bevan;font-weight:400;font-style:normal;src:url(fonts/bevan-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;src:url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Anybody;font-weight:100 900;font-stretch:50% 150%;src:url(fonts/anybody-latin-standard-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;font-weight:100 900;src:url(fonts/archivo-latin-wght-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
@@ -17,12 +17,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--foco,#14285c);outline-offset:3px}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.demo-barra{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:10px 16px;background:#1c1250;color:#fff;font:500 14px/1.45 Figtree,Barlow,sans-serif;text-align:center}
+.demo-barra{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:10px 16px;background:#1c1250;color:#fff;font:500 14px/1.45 Figtree,sans-serif;text-align:center}
 .demo-barra a{color:#d5f760;font-weight:700}
 .demo-barra a:focus-visible{outline-color:#d5f760}
-.demo-dialogo{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:26px;border:0;border-radius:18px;color:#1b1b2b;background:#fff;font:400 16px/1.5 Figtree,Barlow,sans-serif}
+.demo-dialogo{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:26px;border:0;border-radius:18px;color:#1b1b2b;background:#fff;font:400 16px/1.5 Figtree,sans-serif}
 .demo-dialogo::backdrop{background:rgba(20,16,50,.62)}
-.demo-dialogo h2{font:700 22px/1.2 Figtree,Barlow,sans-serif;letter-spacing:-.01em}
+.demo-dialogo h2{font:700 22px/1.2 Figtree,sans-serif;letter-spacing:-.01em}
 .demo-dialogo>p{margin-top:8px}
 .demo-globo{margin:18px 0;padding:14px 16px;border-radius:4px 16px 16px;background:#dcf8c6;white-space:pre-wrap;overflow-wrap:anywhere}
 .demo-acciones{display:flex;flex-wrap:wrap;gap:10px}
