@@ -1,7 +1,4 @@
-@font-face{font-family:Bevan;font-weight:400;font-style:normal;src:url(fonts/bevan-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;src:url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Anybody;font-weight:100 900;font-stretch:50% 150%;src:url(fonts/anybody-latin-standard-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;font-weight:100 900;src:url(fonts/archivo-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}

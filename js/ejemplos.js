@@ -14,7 +14,7 @@ window.EJEMPLOS = [
     "rubro": "Ferretería",
     "landing": "Demo a medida",
     "url": "proyectos/ferreteria-bulon/",
-    "captura": "img/ejemplos/bulon-clasica.webp",
+    "captura": "img/ejemplos/bulon-mesa.webp",
     "demo": true
   },
   {
