@@ -1,6 +1,30 @@
-/* Ejemplos que muestra la sección Proyectos. Los genera el panel de Lanzate_modulos con las
-   landings marcadas como «ejemplo». No lo edites a mano. */
+/* Ejemplos que muestra la sección Proyectos. La Esquilada, Bulón y Marea son demos a medida (carpeta proyectos/);
+   el resto sale del panel de Lanzate_modulos. Si el panel vuelve a generar este archivo, hay que conservar las tres primeras. */
 window.EJEMPLOS = [
+  {
+    "nombre": "La Esquilada",
+    "rubro": "Barbería",
+    "landing": "Demo a medida",
+    "url": "proyectos/barberia-la-esquilada/",
+    "captura": "img/ejemplos/esquilada.webp",
+    "demo": true
+  },
+  {
+    "nombre": "Ferretería Bulón",
+    "rubro": "Ferretería",
+    "landing": "Demo a medida",
+    "url": "proyectos/ferreteria-bulon/",
+    "captura": "img/ejemplos/bulon.webp",
+    "demo": true
+  },
+  {
+    "nombre": "Marea",
+    "rubro": "Yoga",
+    "landing": "Demo a medida",
+    "url": "proyectos/yoga-marea/",
+    "captura": "img/ejemplos/marea.webp",
+    "demo": true
+  },
   {
     "nombre": "Alma Estética",
     "rubro": "Centro de estética",

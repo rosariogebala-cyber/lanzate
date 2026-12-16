@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Esquilada, barbería | Demo de Lanzate</title>
+<meta name="description" content="Demo de web para una barbería: servicios, precios y pedido de turno por WhatsApp.">
+<meta name="theme-color" content="#c5e4ec">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../compartido/demo.css">
+<style>
+:root{--rojo:#c8202f;--azul:#14285c;--cielo:#bfe1ea;--foco:#14285c;--poste:clamp(26px,8vw,118px)}
+body{background:var(--cielo);color:var(--azul);font:400 19px/1.5 Barlow,sans-serif}
+h1,h2{font-family:"Alfa Slab One",serif;font-weight:400}
+.local{position:relative;padding-left:var(--poste)}
+.poste{position:absolute;inset:0 auto 0 0;width:var(--poste)}
+.poste i{position:sticky;top:0;display:block;height:100vh;background:repeating-linear-gradient(-45deg,#fff 0 36px,var(--rojo) 36px 72px,#fff 72px 108px,var(--azul) 108px 144px);background-size:100% 203.65px;animation:gira 7s linear infinite;box-shadow:inset 16px 0 20px -10px rgba(20,40,92,.45),inset -16px 0 20px -10px rgba(20,40,92,.45)}
+@keyframes gira{to{background-position:0 -203.65px}}
+.pedido{min-height:calc(100vh - 42px);display:flex;flex-direction:column;justify-content:space-between;gap:34px;padding:clamp(22px,3vw,44px) clamp(18px,5vw,76px)}
+h1{font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1}
+.frase{font:400 clamp(1.95rem,7.1vw,6.9rem)/1.16 "Alfa Slab One",serif;color:var(--rojo)}
+.frase label{white-space:nowrap}
+.frase select{appearance:none;-webkit-appearance:none;max-width:100%;padding:0 .06em;border:0;border-bottom:.09em solid var(--azul);border-radius:0;background:none;color:var(--azul);font:inherit;line-height:1.02;cursor:pointer;text-overflow:clip}
+.frase select:hover{background:#fff}
+.frase option{font:400 18px/1.4 Barlow,sans-serif;color:#14285c}
+.mide{position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font:inherit}
+.cierre{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+.cierre p{font-size:22px}
+.cierre b{font:400 1.5em/1 "Alfa Slab One",serif}
+.b{min-height:64px;padding:12px 34px;border:0;border-radius:0;background:var(--rojo);color:#fff;font-weight:600;font-size:21px}
+.b:hover{background:var(--azul)}
+.espejos{display:grid;grid-template-columns:1fr 2.1fr .8fr;height:clamp(300px,46vw,680px)}
+.espejos img{width:100%;height:100%;object-fit:cover}
+.pizarra{background:var(--rojo);color:#fff;--foco:#fff}
+.pizarra button{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 30px;width:100%;padding:clamp(16px,2.2vw,30px) clamp(18px,5vw,76px);border:0;border-top:4px solid #fff;background:none;text-align:left}
+.pizarra li:first-child button{border-top:0}
+.pizarra strong,.pizarra em{font:400 clamp(1.75rem,5.4vw,5rem)/1 "Alfa Slab One",serif}
+.pizarra span{flex-basis:100%;font-size:19px}
+.pizarra button:hover{background:#fff;color:var(--rojo)}
+.pizarra button:focus-visible{outline-offset:-7px}
+.final{padding:clamp(40px,6vw,90px) clamp(18px,5vw,76px) 26px}
+.final p{max-width:34em;font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.35}
+.final h2{margin:clamp(40px,7vw,100px) 0 10px;color:var(--azul);font-size:min(9.7vw,11rem);line-height:.9;white-space:nowrap}
+.final small{font-size:16px}
+@media(max-width:700px){.espejos{grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr;height:118vw}.espejos img:nth-child(2){grid-column:1/-1;grid-row:1}.pedido{min-height:84vh}.frase{font-size:min(10vw,3.4rem);line-height:1.25}}
+</style>
+</head>
+<body data-rubro="barbería">
+<aside class="demo-barra" aria-label="Aviso de demo"><span>Sitio de ejemplo hecho por Lanzate. El negocio, los precios y los datos son ficticios.</span><a href="https://wa.me/5491166035111" target="_blank" rel="noopener" data-demo-quiero>Quiero una web así</a></aside>
+<div class="local"><div class="poste" aria-hidden="true"><i></i></div>
+<main>
+<form class="pedido" id="turno">
+<h1>La Esquilada, barbería</h1>
+<p class="frase">Quiero <label><span class="solo-lector">Servicio</span><select name="servicio"><option>corte y barba</option><option>un corte</option><option>la barba</option><option>corte de chicos</option></select></label> con <label><span class="solo-lector">Barbero</span><select name="barbero"><option>Nico</option><option>el Tano</option><option>Lucho</option><option>cualquiera</option></select></label> <label><span class="solo-lector">Cuándo</span><select name="momento"><option>el sábado</option><option>a la mañana</option><option>a la tarde</option><option>hoy mismo</option></select></label>.<span class="mide" aria-hidden="true"></span></p>
+<div class="cierre"><button class="b" type="submit">Pedir turno por WhatsApp</button><p aria-live="polite"><b data-precio></b> <span data-dura></span></p></div>
+</form>
+<div class="espejos"><img src="barba.webp" width="760" height="720" loading="lazy" alt="Perfilado de barba a navaja"><img src="salon.webp" width="1280" height="720" loading="lazy" alt="Sillones de cuero frente a los espejos redondos del salón"><img src="corte.webp" width="900" height="720" loading="lazy" alt="Un barbero corta el pelo con máquina"></div>
+<ul class="pizarra" aria-label="Precios">
+<li><button type="button" data-s="un corte"><strong>Corte</strong><em>$14.000</em><span>A tijera o máquina, con lavado</span></button></li>
+<li><button type="button" data-s="la barba"><strong>Barba</strong><em>$9.000</em><span>Toalla caliente y perfilado a navaja</span></button></li>
+<li><button type="button" data-s="corte y barba"><strong>Las dos</strong><em>$20.000</em><span>El completo, una hora y diez</span></button></li>
+<li><button type="button" data-s="corte de chicos"><strong>Chicos</strong><em>$11.000</em><span>Hasta 12 años, con paciencia</span></button></li>
+</ul>
+<footer class="final"><p>Estamos en Av. Siempreviva 742, Caballito. Abrimos de martes a viernes de 10 a 20 y los sábados de 9 a 18.</p><h2>Salís con facha</h2><small>La Esquilada es un negocio inventado para mostrar una web posible.</small></footer>
+</main></div>
+<script src="../compartido/demo.js"></script>
+<script>
+(function(){
+var F=document.getElementById("turno"),M=F.querySelector(".mide"),P={"corte y barba":["$20.000","y sale en una hora y diez"],"un corte":["$14.000","y sale en 40 minutos"],"la barba":["$9.000","y sale en 30 minutos"],"corte de chicos":["$11.000","y sale en 40 minutos"]};
+function ajustar(){F.querySelectorAll("select").forEach(function(s){M.textContent=s.value;s.style.width=Math.ceil(M.getBoundingClientRect().width*1.01+3)+"px"});var p=P[F.servicio.value];F.querySelector("[data-precio]").textContent=p[0];F.querySelector("[data-dura]").textContent=p[1]}
+F.addEventListener("change",ajustar);addEventListener("resize",ajustar);ajustar();if(document.fonts)document.fonts.load('40px "Alfa Slab One"').then(ajustar);
+F.addEventListener("submit",function(e){e.preventDefault();demoMensaje("¡Hola! Quiero "+F.servicio.value+" con "+F.barbero.value+" "+F.momento.value+".\n\n¿Qué horarios tienen?")});
+document.querySelectorAll(".pizarra button").forEach(function(b){b.onclick=function(){F.servicio.value=b.dataset.s;ajustar();F.scrollIntoView();F.servicio.focus({preventScroll:true})}});
+})();
+</script>
+</body></html>
