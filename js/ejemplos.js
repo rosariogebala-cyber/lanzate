@@ -8,7 +8,8 @@ window.EJEMPLOS = [
     "url": "https://rosariogebala-cyber.github.io/repositorio-modulos/l/alma-estetica/template-estetica/",
     "portada": "https://rosariogebala-cyber.github.io/repositorio-modulos/maquetas/img/rubros/estetica/hero.jpg",
     "captura": "img/ejemplos/estetica.webp",
-    "demo": true
+    "demo": true,
+    "orden": 9999
   },
   {
     "nombre": "Umbral Propiedades",
@@ -17,6 +18,7 @@ window.EJEMPLOS = [
     "url": "https://rosariogebala-cyber.github.io/repositorio-modulos/l/umbral-propiedades/template-inmobiliaria/",
     "portada": "https://rosariogebala-cyber.github.io/repositorio-modulos/maquetas/img/rubros/inmobiliaria/hero-1.jpg",
     "captura": "img/ejemplos/inmobiliaria.webp",
-    "demo": true
+    "demo": true,
+    "orden": 9999
   }
 ];
